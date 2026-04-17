@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>月历待办管理</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Todo Calendar</p>
+        <h1>月度待办事项管理</h1>
+      </div>
+      <button id="todayBtn" class="ghost-btn">回到今天</button>
+    </header>
+
+    <main class="layout">
+      <section class="calendar-panel card">
+        <div class="calendar-header">
+          <button id="prevMonth" class="nav-btn" aria-label="上个月">‹</button>
+          <div>
+            <h2 id="monthLabel"></h2>
+            <p id="monthSummary"></p>
+          </div>
+          <button id="nextMonth" class="nav-btn" aria-label="下个月">›</button>
+        </div>
+
+        <div class="weekday-row">
+          <span>日</span>
+          <span>一</span>
+          <span>二</span>
+          <span>三</span>
+          <span>四</span>
+          <span>五</span>
+          <span>六</span>
+        </div>
+
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </section>
+
+      <aside class="todo-panel card">
+        <div class="todo-panel-header">
+          <div>
+            <p class="eyebrow">Selected Date</p>
+            <h3 id="selectedDateLabel"></h3>
+          </div>
+          <button id="addTodoBtn" class="primary-btn">新增待办</button>
+        </div>
+
+        <form id="todoForm" class="todo-form hidden">
+          <input type="hidden" id="editingTodoId" />
+          <label>
+            标题
+            <input id="todoTitle" type="text" maxlength="40" placeholder="例如：提交周报" required />
+          </label>
+          <label>
+            时间
+            <input id="todoTime" type="time" />
+          </label>
+          <label>
+            分类
+            <select id="todoCategory">
+              <option value="工作">工作</option>
+              <option value="学习">学习</option>
+              <option value="生活">生活</option>
+              <option value="其他">其他</option>
+            </select>
+          </label>
+          <label>
+            备注
+            <textarea id="todoNote" rows="3" maxlength="120" placeholder="可选"></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="primary-btn">保存</button>
+            <button type="button" id="cancelEditBtn" class="ghost-btn">取消</button>
+          </div>
+        </form>
+
+        <div id="todoList" class="todo-list"></div>
+      </aside>
+    </main>
+  </div>
+
+  <template id="todoItemTemplate">
+    <article class="todo-item">
+      <div class="todo-main">
+        <div class="todo-meta-row">
+          <span class="todo-time"></span>
+          <span class="todo-category"></span>
+        </div>
+        <h4 class="todo-title"></h4>
+        <p class="todo-note"></p>
+      </div>
+      <div class="todo-actions">
+        <button class="toggle-btn"></button>
+        <button class="edit-btn">编辑</button>
+        <button class="delete-btn danger">删除</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

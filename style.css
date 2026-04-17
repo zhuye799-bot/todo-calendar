@@ -1,0 +1,520 @@
+﻿:root {
+  --bg: #f3f6fb;
+  --card: rgba(255, 255, 255, 0.9);
+  --border: #d8e1f0;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #3b82f6;
+  --primary-dark: #1d4ed8;
+  --success: #16a34a;
+  --danger: #ef4444;
+  --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(180deg, #eef4ff 0%, #f8fbff 100%);
+  color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.app-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.topbar,
+.calendar-header,
+.todo-panel-header,
+.form-actions,
+.todo-meta-row,
+.todo-actions {
+  display: flex;
+  align-items: center;
+}
+
+.topbar,
+.calendar-header,
+.todo-panel-header {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar h1,
+.calendar-header h2,
+.todo-panel-header h3 {
+  margin: 0;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--primary-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.9fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.card {
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.calendar-header p,
+.todo-panel-header p,
+#monthSummary {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.nav-btn,
+.primary-btn,
+.ghost-btn,
+.toggle-btn,
+.edit-btn,
+.delete-btn {
+  border-radius: 12px;
+  padding: 10px 14px;
+  transition: 0.2s ease;
+}
+
+.nav-btn {
+  font-size: 1.6rem;
+  width: 46px;
+  height: 46px;
+  background: #e8f0ff;
+  color: var(--primary-dark);
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--primary), #5b8cff);
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);
+}
+
+.primary-btn:hover,
+.nav-btn:hover {
+  background: var(--primary-dark);
+  color: #fff;
+}
+
+.ghost-btn,
+.edit-btn,
+.toggle-btn {
+  background: #eef2ff;
+  color: var(--text);
+}
+
+.ghost-btn:hover,
+.edit-btn:hover,
+.toggle-btn:hover {
+  background: #dbe7ff;
+}
+
+.delete-btn,
+.danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.delete-btn:hover {
+  background: #fecaca;
+}
+
+.weekday-row,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.weekday-row {
+  margin: 18px 0 12px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.calendar-grid {
+  gap: 10px;
+}
+
+.calendar-day {
+  min-height: 130px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.calendar-day:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(59, 130, 246, 0.08);
+}
+
+.calendar-day.muted {
+  background: #f8fafc;
+  color: #94a3b8;
+}
+
+.calendar-day.today {
+  border-color: var(--primary);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+}
+
+.calendar-day.selected {
+  border-color: var(--primary-dark);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.day-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.day-number {
+  font-weight: 700;
+}
+
+.day-count {
+  font-size: 0.76rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #e0ecff;
+  color: var(--primary-dark);
+}
+
+.day-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+
+.preview-item {
+  font-size: 0.82rem;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #f3f7ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-item.done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.day-dots {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 8px;
+}
+
+.day-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #93c5fd;
+}
+
+.day-dot.done {
+  background: #86efac;
+}
+
+.day-more {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.todo-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.todo-form {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #f8fbff;
+}
+
+.todo-form.hidden {
+  display: none;
+}
+
+.todo-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.todo-form input,
+.todo-form select,
+.todo-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+}
+
+.form-actions {
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.todo-list {
+  display: grid;
+  gap: 14px;
+}
+
+.empty-state {
+  padding: 28px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 18px;
+  text-align: center;
+  color: var(--muted);
+  background: #fafcff;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.todo-item.completed {
+  opacity: 0.72;
+}
+
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+}
+
+.todo-time,
+.todo-category {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.todo-title {
+  margin: 10px 0 6px;
+  font-size: 1rem;
+}
+
+.todo-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+
+.todo-actions {
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-day {
+    min-height: 110px;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    background: linear-gradient(180deg, #edf3ff 0%, #f7faff 35%, #ffffff 100%);
+  }
+
+  .app-shell {
+    padding: 12px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin: 0 -4px;
+    padding: 8px 4px 14px;
+    background: linear-gradient(180deg, rgba(237, 243, 255, 0.96), rgba(247, 250, 255, 0.92));
+    backdrop-filter: blur(12px);
+  }
+
+  .topbar,
+  .calendar-header,
+  .todo-panel-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .layout {
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .card {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .calendar-header {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .calendar-header > div {
+    text-align: center;
+  }
+
+  .weekday-row {
+    margin: 14px 0 10px;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .calendar-grid {
+    gap: 6px;
+  }
+
+  .calendar-day {
+    min-height: 72px;
+    padding: 8px;
+    border-radius: 14px;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+
+  .day-top {
+    align-items: flex-start;
+  }
+
+  .day-number {
+    font-size: 0.92rem;
+  }
+
+  .day-count {
+    padding: 2px 6px;
+    font-size: 0.66rem;
+  }
+
+  .day-preview {
+    display: none;
+  }
+
+  .day-dots {
+    display: flex;
+  }
+
+  .todo-panel-header {
+    position: sticky;
+    bottom: 0;
+    z-index: 15;
+    margin: 0 -2px;
+    padding: 10px 2px 0;
+    background: linear-gradient(180deg, rgba(248, 251, 255, 0), rgba(248, 251, 255, 0.92) 30%, rgba(248, 251, 255, 1) 100%);
+    backdrop-filter: blur(10px);
+  }
+
+  .todo-panel-header > div {
+    order: 1;
+  }
+
+  #addTodoBtn {
+    order: 2;
+    position: sticky;
+    bottom: 12px;
+    width: 100%;
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+
+  .todo-form {
+    gap: 12px;
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .todo-item {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .todo-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .nav-btn,
+  .primary-btn,
+  .ghost-btn,
+  .toggle-btn,
+  .edit-btn,
+  .delete-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
